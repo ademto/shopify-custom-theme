@@ -2622,9 +2622,24 @@ menu-drawer + .header__search {
   display: none;
 }
 
-.header--top-center * > .header__search {
+.header--top-center .header__icons .header__search {
   display: inline-flex;
 }
+
+.header--top-center .header__inline-menu {
+  display: none;
+}
+
+.header-separator-section {
+  padding: 2rem 0;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(var(--color-foreground), 0.08);
+  text-align: center;
+}
+
+
+
+
 
 @media screen and (min-width: 990px) {
   .header:not(.header--top-center) * > .header__search,
@@ -2635,6 +2650,10 @@ menu-drawer + .header__search {
   .header:not(.header--top-center) > .header__search,
   .header--top-center * > .header__search {
     display: none;
+  }
+  
+  .header--top-center .header__icons .header__search {
+    display: inline-flex;
   }
 }
 
