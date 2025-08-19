@@ -2630,6 +2630,48 @@ menu-drawer + .header__search {
   display: none;
 }
 
+/* Mega Menu Two-Column Layout */
+.mega-menu__two-column {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.mega-menu__left-column {
+  flex: 1;
+  max-width: 300px;
+}
+
+.mega-menu__right-column {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.mega-menu__product-images {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.mega-menu__product-image {
+  flex: 1;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.mega-menu__product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.mega-menu__product-image:hover img {
+  transform: scale(1.05);
+}
+
 .header-separator-section {
   padding: 2rem 0;
   background-color: #ffffff;
