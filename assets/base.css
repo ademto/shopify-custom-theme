@@ -2721,6 +2721,20 @@ menu-drawer + .header__search {
   font-weight: bold;
 }
 
+/* Cormorant Garamond for Specific Headings */
+h1, h2, .h1, .h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+/* Collection and Product Page Headings */
+.collection-hero__title,
+.product__title,
+.section-header__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
 
 
 
