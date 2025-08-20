@@ -53,9 +53,9 @@
       "settings": {
         "collection": "all",
         "products_to_show": 8,
-        "title": "Featured products",
+        "title": "BEST SELLERS",
         "heading_size": "h2",
-        "description": "",
+        "description": "<p>Swipe through our best sellers!</p>",
         "show_description": false,
         "description_style": "body",
         "columns_desktop": 4,
