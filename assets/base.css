@@ -2659,6 +2659,7 @@ menu-drawer + .header__search {
   aspect-ratio: 3/4;
   overflow: hidden;
   border-radius: 8px;
+  border: 2px solid #e5e5e5;
 }
 
 .mega-menu__product-image img {
