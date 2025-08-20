@@ -37,6 +37,30 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "menu_images_dq9Ttx": {
+          "type": "menu_images",
+          "settings": {
+            "menu_handle": "face",
+            "image_1": "shopify://shop_images/1H1A9018.jpg",
+            "image_2": "shopify://shop_images/1H1A8199.jpg",
+            "image_3": "shopify://shop_images/1H1A4893.jpg"
+          }
+        },
+        "menu_images_3WjAEU": {
+          "type": "menu_images",
+          "settings": {
+            "menu_handle": "eye",
+            "image_1": "shopify://shop_images/Echo_Ember_mascara_ad.jpg",
+            "image_2": "shopify://shop_images/1H1A8930.jpg",
+            "image_3": "shopify://shop_images/1H1A4388.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "menu_images_dq9Ttx",
+        "menu_images_3WjAEU"
+      ],
       "settings": {
         "logo_position": "top-center",
         "mobile_logo_position": "center",

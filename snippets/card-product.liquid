@@ -406,9 +406,9 @@
                   data-sold-out-message="true"
                   disabled
                 >
-                  <span>{{ 'products.product.sold_out' | t }}</span>
+                  <span>Sold out</span>
                   <span class="sold-out-message hidden">
-                    {{ 'products.product.sold_out' | t }}
+                    Sold out
                   </span>
                 </button>
               {% else %}
@@ -437,7 +437,7 @@
                   aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                   data-product-url="{{ card_product.url }}"
                 >
-                  {{ 'products.product.choose_options' | t }}
+                  Add to Bag
                   {%- render 'loading-spinner' -%}
                 </button>
               </modal-opener>

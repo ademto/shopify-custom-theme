@@ -2658,8 +2658,6 @@ menu-drawer + .header__search {
   flex: 1;
   aspect-ratio: 3/4;
   overflow: hidden;
-  border-radius: 8px;
-  border: 2px solid #e5e5e5;
 }
 
 .mega-menu__product-image img {
@@ -2677,7 +2675,50 @@ menu-drawer + .header__search {
   padding: 2rem 0;
   background-color: #ffffff;
   border-top: 1px solid rgba(var(--color-foreground), 0.08);
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
   text-align: center;
+}
+
+/* Left-align dropdown menu items */
+.mega-menu__link {
+  text-align: left;
+}
+
+/* Montserrat Font */
+:root {
+  --font-body-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  --font-heading-family: 'Montserrat', Arial, Helvetica, sans-serif;
+}
+
+/* Navigation Menu Font Weight */
+.header__menu-item,
+.mega-menu__link,
+.list-menu__item {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+/* Product Card Image Border */
+.card .card__media .media {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  /* background-color: #000; */
+}
+
+.card .card__media .media img {
+  object-fit: contain !important;
+}
+
+/* Ensure quick add button is visible */
+.quick-add {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Product Card Title Bold */
+.card__heading {
+  font-weight: bold;
 }
 
 
