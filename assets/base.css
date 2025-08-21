@@ -2721,18 +2721,38 @@ menu-drawer + .header__search {
   font-weight: bold;
 }
 
-/* Cormorant Garamond for Specific Headings */
-h1, h2, .h1, .h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-}
-
-/* Collection and Product Page Headings */
+/* Collection and Product Page Headings - Keep these specific ones */
 .collection-hero__title,
 .product__title,
 .section-header__title {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
+}
+
+/* Banner Font Classes */
+.font-cormorant-garamond {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-weight: 600;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif !important;
+  font-weight: 500;
+}
+
+.font-playfair-display {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 600;
+}
+
+.font-inter {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 500;
 }
 
 

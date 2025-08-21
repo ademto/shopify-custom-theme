@@ -15,8 +15,15 @@
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "Undetectable Coverage. Unstoppable Confidence.",
             "heading_size": "h0"
+          }
+        },
+        "text_jm8B8B": {
+          "type": "text",
+          "settings": {
+            "text": "Weightless. Buildable. Made for your glow.",
+            "text_style": "body"
           }
         },
         "button": {
@@ -33,7 +40,48 @@
       },
       "block_order": [
         "heading",
+        "text_jm8B8B",
         "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/banner-2.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
+    },
+    "image_banner_8jmURX": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_fU6pKe": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "buttons_PwhMbd": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_fU6pKe",
+        "buttons_PwhMbd"
       ],
       "settings": {
         "image_overlay_opacity": 40,
@@ -75,10 +123,53 @@
         "padding_top": 44,
         "padding_bottom": 36
       }
+    },
+    "image_banner_UtXy9X": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_67p9nF": {
+          "type": "heading",
+          "settings": {
+            "heading": "Browse our latest products",
+            "heading_size": "h0"
+          }
+        },
+        "buttons_xET9ne": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop all",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_67p9nF",
+        "buttons_xET9ne"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/1H1A4388.jpg",
+        "image_2": "shopify://shop_images/1H1A8930.jpg",
+        "image_overlay_opacity": 40,
+        "image_height": "large",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-3",
+        "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
+        "show_text_below": false
+      }
     }
   },
   "order": [
     "image_banner",
-    "featured_collection"
+    "image_banner_8jmURX",
+    "featured_collection",
+    "image_banner_UtXy9X"
   ]
 }
