@@ -1,0 +1,381 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<style>
+.custom-footer {
+  background-color: #000000;
+  color: white;
+}
+
+.custom-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__grid {
+    grid-template-columns: 35% 65%;
+  }
+}
+
+.custom-footer__newsletter {
+  background-color: #1f1f1f;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__newsletter {
+    padding: 2.5rem;
+  }
+}
+
+.custom-footer__newsletter-content {
+  flex: 1;
+}
+
+.custom-footer__newsletter h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.custom-footer__newsletter p {
+  font-size: 0.75rem;
+  color: #d1d5db;
+  margin-bottom: 1.5rem;
+}
+
+.custom-footer__input-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.custom-footer__input-group:last-of-type {
+  margin-bottom: 1.5rem;
+}
+
+.custom-footer__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  color: white;
+  border: 1px solid #666;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.custom-footer__input::placeholder {
+  color: #9ca3af;
+}
+
+.custom-footer__input:focus {
+  border-color: #fff;
+}
+
+.custom-footer__arrow {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.custom-footer__disclaimer {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.custom-footer__disclaimer a {
+  text-decoration: underline;
+  color: #9ca3af;
+}
+
+.custom-footer__disclaimer a:hover {
+  color: #d1d5db;
+}
+
+.custom-footer__logo {
+  margin-top: auto;
+}
+
+.custom-footer__logo h4 {
+  color: white;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+.custom-footer__links {
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__links {
+    padding: 2.5rem;
+  }
+}
+
+.custom-footer__links-content {
+  flex: 1;
+}
+
+.custom-footer__links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__links-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.custom-footer__link-column h3 {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.custom-footer__link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.custom-footer__link-list li {
+  margin-bottom: 0.5rem;
+}
+
+.custom-footer__link-list a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.3s ease;
+}
+
+.custom-footer__link-list a:hover {
+  color: #d1d5db;
+}
+
+.custom-footer__policy-links {
+  display: none;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__policy-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 2 / span 2;
+  }
+}
+
+.custom-footer__policy-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.75rem;
+  margin-right: 1rem;
+  transition: color 0.3s ease;
+}
+
+.custom-footer__policy-links a:hover {
+  color: #d1d5db;
+}
+
+.custom-footer__copyright {
+  display: none;
+}
+
+@media screen and (min-width: 750px) {
+  .custom-footer__copyright {
+    display: block;
+    font-size: 0.75rem;
+    color: white;
+    margin-top: 1rem;
+  }
+}
+
+.custom-footer__newsletter-form {
+  margin-bottom: 1.5rem;
+}
+
+.custom-footer__submit {
+  display: none;
+}
+</style>
+
+<footer class="custom-footer">
+  <div class="custom-footer__grid page-width">
+    <!-- Newsletter Section -->
+    <div class="custom-footer__newsletter">
+      <div class="custom-footer__newsletter-content">
+        <h3>DOWN FOR MORE? WE GOT YOU.</h3>
+        <p>All the latest product drops, limited offers, in-store event info—straight to your inbox.</p>
+        
+        <!-- Newsletter Form -->
+        {%- form 'customer', id: 'ContactFooter', class: 'custom-footer__newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          
+          <!-- Phone Number Input -->
+          <div class="custom-footer__input-group">
+            <input
+              type="tel"
+              name="contact[phone]"
+              placeholder="Phone Number"
+              class="custom-footer__input"
+            >
+            <span class="custom-footer__arrow">→</span>
+          </div>
+          
+          <!-- Email Input -->
+          <div class="custom-footer__input-group">
+            <input
+              id="NewsletterForm--{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="custom-footer__input"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                autofocus
+                aria-invalid="true"
+                aria-describedby="ContactFooter-error"
+              {% elsif form.posted_successfully? %}
+                aria-describedby="ContactFooter-success"
+              {% endif %}
+              placeholder="Email Address"
+              required
+            >
+            <span class="custom-footer__arrow">→</span>
+          </div>
+          
+          <!-- Submit Button (Hidden but functional) -->
+          <button type="submit" class="custom-footer__submit" style="display: none;">
+            Subscribe
+          </button>
+        {%- endform -%}
+        
+        <!-- Disclaimer -->
+        <p class="custom-footer__disclaimer">
+          By subscribing to Echo & Ember, you agree to our <a href="/pages/terms"><strong>Terms of Service</strong></a> and acknowledge our <a href="/pages/privacy-policy"><strong>Privacy Policy</strong></a> and consent to receive a varying number of marketing messages via email and text. Consent is not a condition of any purchase. Message and data rates may apply. Reply HELP for help or STOP to opt out.
+        </p>
+      </div>
+      
+      <!-- Logo -->
+      <div class="custom-footer__logo">
+        <h4>ECHO & EMBER</h4>
+      </div>
+    </div>
+    
+    <!-- Links Section -->
+    <div class="custom-footer__links">
+      <div class="custom-footer__links-content">
+        <div class="custom-footer__links-grid">
+          <!-- Shop -->
+          <div class="custom-footer__link-column">
+            <h3>SHOP</h3>
+            <ul class="custom-footer__link-list">
+              <li><a href="/collections/face">Face</a></li>
+              <li><a href="/collections/eye">Eye</a></li>
+              <li><a href="/collections/lip">Lip</a></li>
+              <li><a href="/collections/men">Men</a></li>
+              <li><a href="/collections/skincare">Skincare</a></li>
+              <li><a href="/collections/vegan">Vegan</a></li>
+              <li><a href="/collections/accessories">Brushes + Tools</a></li>
+              <li><a href="/collections/sets-gift-card">Sets & Gift Card</a></li>
+            </ul>
+          </div>
+          
+          <!-- Customer Care -->
+          <div class="custom-footer__link-column">
+            <h3>CUSTOMER CARE</h3>
+            <ul class="custom-footer__link-list">
+              <li><a href="/pages/about">About Us</a></li>
+              <li><a href="/pages/faqs">FAQ's</a></li>
+              <li><a href="/blogs/news">Blog</a></li>
+              <li><a href="/pages/ambassador">Become an Ambassador</a></li>
+              <li><a href="/pages/contact">Contact Us</a></li>
+            </ul>
+          </div>
+          
+          <!-- Help -->
+          <div class="custom-footer__link-column">
+            <h3>HELP</h3>
+            <ul class="custom-footer__link-list">
+              <li><a href="/pages/shipping-return">Shipping & Return</a></li>
+              <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/pages/terms">Terms and Conditions</a></li>
+              <li><a href="/pages/disclaimer">Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Policy Links Section -->
+      <div class="custom-footer__policy-links">
+        <div class="custom-footer__policy-links-left">
+          <a href="/pages/privacy-policy">Privacy Policy</a>
+          <a href="/pages/refund-policy">Refund Policy</a>
+          <a href="/pages/terms">Terms of service</a>
+          <a href="/pages/shipping-policy">Shipping Policy</a>
+          <a href="/pages/contact-information">Contact Information</a>
+        </div>
+        <div class="custom-footer__copyright">
+          &copy; {{ 'now' | date: '%Y' }} Echo & Ember. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Custom Footer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Footer Settings"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading",
+      "default": "DOWN FOR MORE? WE GOT YOU."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_description",
+      "label": "Newsletter Description",
+      "default": "All the latest product drops, limited offers, in-store event info—straight to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "ECHO & EMBER"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Footer"
+    }
+  ]
+}
+{% endschema %}
