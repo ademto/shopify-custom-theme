@@ -44,7 +44,7 @@
         "button"
       ],
       "settings": {
-        "image": "shopify://shop_images/banner-2.jpg",
+        "image_2": "shopify://shop_images/banner-2.jpg",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
         "image_behavior": "none",
@@ -61,7 +61,7 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "all",
+        "collection": "best-seller",
         "products_to_show": 8,
         "title": "BEST SELLERS",
         "heading_size": "h2",
@@ -114,8 +114,8 @@
         "buttons_xET9ne"
       ],
       "settings": {
-        "image": "shopify://shop_images/1H1A4388.jpg",
-        "image_2": "shopify://shop_images/1H1A8930.jpg",
+        "image": "shopify://shop_images/suzanna.jpg",
+        "image_2": "shopify://shop_images/samantha.jpg",
         "image_overlay_opacity": 40,
         "image_height": "large",
         "image_behavior": "none",
@@ -135,32 +135,53 @@
         "featured_collection_j8VJBk": {
           "type": "featured_collection",
           "settings": {
-            "collection": ""
+            "collection": "face"
           }
         },
         "featured_collection_y3eKcy": {
           "type": "featured_collection",
           "settings": {
-            "collection": ""
+            "collection": "eye"
           }
         },
         "featured_collection_8TDUBD": {
           "type": "featured_collection",
           "settings": {
-            "collection": ""
+            "collection": "lip"
+          }
+        },
+        "featured_collection_yjFWrR": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "skincare"
+          }
+        },
+        "featured_collection_rBUawP": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "men"
+          }
+        },
+        "featured_collection_hmqcEb": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "bronzers-blush"
           }
         }
       },
       "block_order": [
         "featured_collection_j8VJBk",
         "featured_collection_y3eKcy",
-        "featured_collection_8TDUBD"
+        "featured_collection_8TDUBD",
+        "featured_collection_yjFWrR",
+        "featured_collection_rBUawP",
+        "featured_collection_hmqcEb"
       ],
       "name": "t:sections.collection-list.presets.name",
       "settings": {
-        "title": "Collections",
-        "heading_size": "h1",
-        "image_ratio": "square",
+        "title": "SHOP BY CATEGORY",
+        "heading_size": "h2",
+        "image_ratio": "adapt",
         "columns_desktop": 3,
         "color_scheme": "",
         "show_view_all": false,
@@ -208,8 +229,8 @@
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
-        "title": "Multicolumn",
-        "heading_size": "h1",
+        "title": "THE E&E DIFFERENCE — SAFE. ETHICAL. LOCAL.",
+        "heading_size": "h2",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "Button label",

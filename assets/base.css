@@ -2734,6 +2734,11 @@ menu-drawer + .header__search {
   font-weight: 600;
 }
 
+/* Multicolumn Title Alignment Fix */
+.multicolumn__title .title {
+  width: 100%;
+}
+
 .font-montserrat {
   font-family: 'Montserrat', Arial, Helvetica, sans-serif !important;
   font-weight: 500;
