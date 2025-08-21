@@ -2721,8 +2721,7 @@ menu-drawer + .header__search {
   font-weight: bold;
 }
 
-/* Collection and Product Page Headings - Keep these specific ones */
-.collection-hero__title,
+/* Product Page Headings - Keep these specific ones */
 .product__title,
 .section-header__title {
   font-family: 'Cormorant Garamond', serif;
