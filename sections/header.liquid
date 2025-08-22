@@ -74,6 +74,36 @@
       padding-top: 0.5rem;
     }
   }
+
+  /* Left Side Localization */
+  .header__left-localization {
+    grid-area: left-icons;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header__left-localization .localization-form {
+    display: inline-flex;
+  }
+
+  .header__left-localization .disclosure__list-wrapper {
+    bottom: initial;
+    top: 100%;
+    left: 0;
+    transform: translateY(0);
+  }
+
+  /* Hide right-side localization since we have it on the left */
+  .desktop-localization-wrapper {
+    display: none !important;
+  }
+
+  /* Hide announcement bar localization since we have it in the header */
+  .localization-wrapper {
+    display: none !important;
+  }
 </style>
 
 {%- style -%}
@@ -146,6 +176,31 @@
         render 'header-search', input_id: 'Search-In-Modal-1'
       endif
     -%}
+
+    <!-- Left Side Localization -->
+    <div class="header__left-localization">
+      {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+        <localization-form class="small-hide medium-hide" data-prevent-hide>
+          {%- form 'localization', id: 'HeaderLeftCountryForm', class: 'localization-form' -%}
+            <div>
+              <h2 class="visually-hidden" id="HeaderLeftCountryLabel">{{ 'localization.country_label' | t }}</h2>
+              {%- render 'country-localization', localPosition: 'HeaderLeftCountry' -%}
+            </div>
+          {%- endform -%}
+        </localization-form>
+      {%- endif -%}
+
+      {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+        <localization-form class="small-hide medium-hide" data-prevent-hide>
+          {%- form 'localization', id: 'HeaderLeftLanguageForm', class: 'localization-form' -%}
+            <div>
+              <h2 class="visually-hidden" id="HeaderLeftLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+              {%- render 'language-localization', localPosition: 'HeaderLeftLanguage' -%}
+            </div>
+          {%- endform -%}
+        </localization-form>
+      {%- endif -%}
+    </div>
 
     {%- if section.settings.logo_position != 'middle-center' -%}
       {%- if request.page_type == 'index' -%}
