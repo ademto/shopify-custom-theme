@@ -7,6 +7,20 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  .section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.column_background_color != 'transparent' -%}
+      .section-{{ section.id }} .multicolumn-list__item:nth-child({{ forloop.index }}) .multicolumn-card {
+        background: {{ block.settings.column_background_color }} !important;
+        padding: 2rem;
+        border-radius: 8px;
+      }
+    {%- endif -%}
+  {%- endfor -%}
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -23,7 +37,7 @@
   endif
 -%}
 
-<div class="multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+<div class="multicolumn color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
   <div
     class="page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
     {% if settings.animations_reveal_on_scroll %}
@@ -173,8 +187,8 @@
         </div>
       {%- endif -%}
     </slider-component>
-    <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
-      {%- if section.settings.button_label != blank -%}
+    {%- if section.settings.show_button and section.settings.button_label != blank -%}
+      <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
         <a
           class="button button--primary"
           {% if section.settings.button_link == blank %}
@@ -185,8 +199,8 @@
         >
           {{ section.settings.button_label | escape }}
         </a>
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -286,6 +300,12 @@
       "label": "Heading Alignment"
     },
     {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
       "type": "header",
       "content": "t:sections.multicolumn.settings.header_image.content"
     },    
@@ -348,6 +368,12 @@
       "type": "url",
       "id": "button_link",
       "label": "t:sections.multicolumn.settings.button_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "default": true,
+      "label": "Show Button"
     },    
     {
       "type": "header",
@@ -483,6 +509,12 @@
           "type": "url",
           "id": "link",
           "label": "t:sections.multicolumn.blocks.column.settings.link.label"
+        },
+        {
+          "type": "color",
+          "id": "column_background_color",
+          "label": "Column Background Color",
+          "default": "transparent"
         }
       ]
     }

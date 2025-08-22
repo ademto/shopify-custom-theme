@@ -1,0 +1,484 @@
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  .section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .section-{{ section.id }} .instagram-slider {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+  }
+
+  .section-{{ section.id }} .instagram-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-{{ section.id }} .instagram-slider:active {
+    cursor: grabbing;
+  }
+
+  .section-{{ section.id }} .instagram-slider__header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+
+  .section-{{ section.id }} .instagram-slider__title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .section-{{ section.id }} .instagram-slider__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid {{ section.settings.instagram_link_color }};
+    border-radius: 4px;
+    background: white;
+    color: {{ section.settings.instagram_link_color }};
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+  }
+
+  .section-{{ section.id }} .instagram-slider__link:hover {
+    background-color: {{ section.settings.instagram_link_color | color_lighten: 90 }};
+  }
+
+  .section-{{ section.id }} .instagram-slider__link svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .section-{{ section.id }} .instagram-slider__grid {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .section-{{ section.id }} .instagram-slider__item {
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .section-{{ section.id }} .instagram-slider__item:hover {
+    transform: scale(1.05);
+  }
+
+  .section-{{ section.id }} .instagram-slider__image {
+    {%- case section.settings.image_size -%}
+      {%- when 'echoember' -%}
+        width: 192px;
+        height: 256px;
+      {%- when 'small' -%}
+        width: 160px;
+        height: 224px;
+      {%- when 'medium' -%}
+        width: 192px;
+        height: 256px;
+      {%- when 'large' -%}
+        width: 224px;
+        height: 288px;
+      {%- when 'xlarge' -%}
+        width: 256px;
+        height: 320px;
+    {%- endcase -%}
+    object-fit: cover;
+  }
+
+  .section-{{ section.id }} .instagram-slider__navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .section-{{ section.id }} .instagram-slider__nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-{{ section.id }} .instagram-slider__nav-button {
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    border: none;
+    background: transparent;
+  }
+
+  .section-{{ section.id }} .instagram-slider__nav-button:hover {
+    transform: scale(1.1);
+  }
+
+  .section-{{ section.id }} .instagram-slider__nav-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .section-{{ section.id }} .instagram-slider__title {
+      font-size: 2rem;
+    }
+
+    .section-{{ section.id }} .instagram-slider__image {
+      {%- case section.settings.image_size -%}
+        {%- when 'echoember' -%}
+          width: 224px;
+          height: 288px;
+        {%- when 'small' -%}
+          width: 192px;
+          height: 256px;
+        {%- when 'medium' -%}
+          width: 224px;
+          height: 288px;
+        {%- when 'large' -%}
+          width: 256px;
+          height: 320px;
+        {%- when 'xlarge' -%}
+          width: 288px;
+          height: 352px;
+      {%- endcase -%}
+    }
+  }
+{%- endstyle -%}
+
+<div class="instagram-slider-section section-{{ section.id }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    
+    <!-- Header -->
+    <div class="instagram-slider__header">
+      <h3 class="instagram-slider__title{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}">
+        {{ section.settings.title | default: 'Follow the Flame' }}
+      </h3>
+      
+      {%- if section.settings.instagram_handle != blank and section.settings.instagram_url != blank -%}
+        <a
+          href="{{ section.settings.instagram_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="instagram-slider__link"
+        >
+          {{ section.settings.instagram_handle }}
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <!-- Instagram Slider -->
+    {%- if section.blocks.size > 0 -%}
+      <div class="instagram-slider" role="list" tabindex="0" aria-label="Instagram posts carousel">
+        <div class="instagram-slider__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.image != blank -%}
+              <a
+                href="{{ section.settings.instagram_url | default: '#' }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="instagram-slider__item"
+                aria-label="View on Instagram"
+                {{ block.shopify_attributes }}
+              >
+                {{
+                  block.settings.image
+                  | image_url: width: 400
+                  | image_tag:
+                    class: 'instagram-slider__image',
+                    loading: 'lazy'
+                }}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <div class="instagram-slider__navigation">
+        <div class="instagram-slider__nav-buttons">
+          <button
+            class="instagram-slider__nav-button instagram-slider__prev"
+            aria-label="Scroll left"
+          >
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+          </button>
+          <button
+            class="instagram-slider__nav-button instagram-slider__next"
+            aria-label="Scroll right"
+          >
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const slider = document.querySelector('.section-{{ section.id }} .instagram-slider');
+  const prevBtn = document.querySelector('.section-{{ section.id }} .instagram-slider__prev');
+  const nextBtn = document.querySelector('.section-{{ section.id }} .instagram-slider__next');
+  
+  if (!slider) return;
+
+  let isDragging = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  // Mouse events for desktop drag-to-scroll
+  slider.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.pageX - slider.offsetLeft;
+    scrollLeft = slider.scrollLeft;
+    slider.style.cursor = 'grabbing';
+  });
+
+  slider.addEventListener('mouseleave', () => {
+    isDragging = false;
+    slider.style.cursor = 'grab';
+  });
+
+  slider.addEventListener('mouseup', () => {
+    isDragging = false;
+    slider.style.cursor = 'grab';
+  });
+
+  slider.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    const x = e.pageX - slider.offsetLeft;
+    const walk = (x - startX) * 1.2;
+    slider.scrollLeft = scrollLeft - walk;
+  });
+
+  // Check scroll position and update arrow visibility
+  function checkScrollPosition() {
+    const { scrollLeft, scrollWidth, clientWidth } = slider;
+    
+    if (prevBtn) {
+      prevBtn.style.opacity = scrollLeft > 0 ? '1' : '0';
+      prevBtn.style.pointerEvents = scrollLeft > 0 ? 'auto' : 'none';
+    }
+    
+    if (nextBtn) {
+      nextBtn.style.opacity = scrollLeft < scrollWidth - clientWidth - 1 ? '1' : '0';
+      nextBtn.style.pointerEvents = scrollLeft < scrollWidth - clientWidth - 1 ? 'auto' : 'none';
+    }
+  }
+
+  // Navigation buttons
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: -300, behavior: 'smooth' });
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      slider.scrollBy({ left: 300, behavior: 'smooth' });
+    });
+  }
+
+  // Add scroll event listener
+  slider.addEventListener('scroll', checkScrollPosition);
+  checkScrollPosition(); // Check initial position
+});
+</script>
+
+{% schema %}
+{
+  "name": "Instagram Slider",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "default": "Follow the Flame",
+      "label": "Section Title"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "cormorant-garamond",
+          "label": "Cormorant Garamond"
+        },
+        {
+          "value": "montserrat",
+          "label": "Montserrat"
+        },
+        {
+          "value": "playfair-display",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        }
+      ],
+      "default": "default",
+      "label": "Title Font"
+    },
+    {
+      "type": "text",
+      "id": "instagram_handle",
+      "default": "echoemberco",
+      "label": "Instagram Handle"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "color",
+      "id": "instagram_link_color",
+      "label": "Instagram Link Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "image_size",
+      "options": [
+        {
+          "value": "echoember",
+          "label": "Echoember Size"
+        },
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "xlarge",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "echoember",
+      "label": "Image Size"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "instagram_post",
+      "name": "Instagram Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Instagram Post Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram Slider",
+      "blocks": [
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        },
+        {
+          "type": "instagram_post"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
