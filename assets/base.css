@@ -2705,9 +2705,9 @@ menu-drawer + .header__search {
   background-color: #fff;
 }
 
-.card .card__media .media img {
-  object-fit: contain !important;
-}
+/* .card .card__media .media img {
+  object-fit: contain;
+} */
 
 /* Ensure quick add button is visible */
 .quick-add {
