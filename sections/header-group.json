@@ -17,16 +17,24 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
+            "text": "USA: Free standard shipping on $75 US+ orders!",
+            "link": ""
+          }
+        },
+        "announcement_VCkqhi": {
+          "type": "announcement",
+          "settings": {
+            "text": "Canada: Free standard shipping on $75 CAD+ orders!",
             "link": ""
           }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement-bar-0",
+        "announcement_VCkqhi"
       ],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-6",
         "show_line_separator": true,
@@ -41,19 +49,35 @@
         "menu_images_dq9Ttx": {
           "type": "menu_images",
           "settings": {
-            "menu_handle": "face"
+            "menu_handle": "face",
+            "image_1": "shopify://shop_images/1H1A9018.jpg",
+            "image_2": "shopify://shop_images/1H1A8199.jpg",
+            "image_3": "shopify://shop_images/1H1A4893.jpg"
           }
         },
         "menu_images_3WjAEU": {
           "type": "menu_images",
           "settings": {
-            "menu_handle": "eye"
+            "menu_handle": "eye",
+            "image_1": "shopify://shop_images/Echo_Ember_mascara_ad.jpg",
+            "image_2": "shopify://shop_images/1H1A4388.jpg",
+            "image_3": "shopify://shop_images/1H1A8930.jpg"
+          }
+        },
+        "menu_images_KURDT6": {
+          "type": "menu_images",
+          "settings": {
+            "menu_handle": "lips",
+            "image_1": "shopify://shop_images/Echo_Ember_March_25_-607.png",
+            "image_2": "shopify://shop_images/1H1A4789.jpg",
+            "image_3": "shopify://shop_images/1H1A4164.jpg"
           }
         }
       },
       "block_order": [
         "menu_images_dq9Ttx",
-        "menu_images_3WjAEU"
+        "menu_images_3WjAEU",
+        "menu_images_KURDT6"
       ],
       "settings": {
         "logo_position": "top-center",
@@ -65,11 +89,11 @@
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
         "enable_country_selector": true,
-        "enable_language_selector": false,
+        "enable_language_selector": true,
         "enable_customer_avatar": true,
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },

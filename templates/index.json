@@ -181,7 +181,8 @@
       "settings": {
         "title": "SHOP BY CATEGORY",
         "heading_size": "h2",
-        "image_ratio": "adapt",
+        "heading_font": "cormorant-garamond",
+        "image_ratio": "square",
         "columns_desktop": 3,
         "color_scheme": "",
         "show_view_all": false,
@@ -197,50 +198,144 @@
         "column_kCizWU": {
           "type": "column",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "title": "<strong>Cruelty-Free. Always.</strong>",
+            "text": "<p>Beauty should never come at the cost of kindness. Our products are 100% cruelty-free—never tested on animals.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "column_background_color": "#ffffff"
           }
         },
         "column_8jwzni": {
           "type": "column",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "title": "<strong>Paraben-Free. Clean Formulas.</strong>",
+            "text": "<p>No parabens. No harsh chemicals. Just skin-loving ingredients that nourish and protect—naturally.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "column_background_color": "#ffffff"
           }
         },
         "column_MRUfmE": {
           "type": "column",
           "settings": {
-            "title": "Column",
-            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "title": "<strong>Clean Beauty, Defined.</strong>",
+            "text": "<p>We uphold the highest standards of clean beauty—pure, powerful, and mindfully made.</p>",
             "link_label": "",
-            "link": ""
+            "link": "",
+            "column_background_color": "#ffffff"
+          }
+        },
+        "column_8ci69G": {
+          "type": "column",
+          "settings": {
+            "title": "<strong>Consciously Crafted.</strong>",
+            "text": "<p>Every Echo & Ember product is thoughtfully made in North America—crafted with care, intention, and integrity.</p>",
+            "link_label": "",
+            "link": "",
+            "column_background_color": "#ffffff"
           }
         }
       },
       "block_order": [
         "column_kCizWU",
         "column_8jwzni",
-        "column_MRUfmE"
+        "column_MRUfmE",
+        "column_8ci69G"
       ],
       "name": "t:sections.multicolumn.presets.name",
       "settings": {
         "title": "THE E&E DIFFERENCE — SAFE. ETHICAL. LOCAL.",
         "heading_size": "h2",
+        "heading_font": "cormorant-garamond",
+        "heading_alignment": "center",
+        "background_color": "#f3f3f3",
         "image_width": "full",
         "image_ratio": "adapt",
         "button_label": "Button label",
         "button_link": "",
-        "columns_desktop": 3,
+        "show_button": false,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "background_style": "primary",
         "color_scheme": "",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "instagram_slider_dJGpN8": {
+      "type": "instagram-slider",
+      "blocks": {
+        "instagram_post_rwJX8U": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5302.jpg"
+          }
+        },
+        "instagram_post_6JrerD": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5306.jpg"
+          }
+        },
+        "instagram_post_YrfF38": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5307.jpg"
+          }
+        },
+        "instagram_post_Eb8zB7": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5311.jpg"
+          }
+        },
+        "instagram_post_Cpmfcn": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5312.jpg"
+          }
+        },
+        "instagram_post_FJHkFt": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5319.jpg"
+          }
+        },
+        "instagram_post_irPVk8": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5322.jpg"
+          }
+        },
+        "instagram_post_7QDdKW": {
+          "type": "instagram_post",
+          "settings": {
+            "image": "shopify://shop_images/IMG_5325.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "instagram_post_rwJX8U",
+        "instagram_post_6JrerD",
+        "instagram_post_YrfF38",
+        "instagram_post_Eb8zB7",
+        "instagram_post_Cpmfcn",
+        "instagram_post_FJHkFt",
+        "instagram_post_irPVk8",
+        "instagram_post_7QDdKW"
+      ],
+      "name": "Instagram Slider",
+      "settings": {
+        "title": "Follow the Flame",
+        "heading_font": "cormorant-garamond",
+        "instagram_handle": "echoemberco",
+        "instagram_url": "https://www.instagram.com/echoemberco/?igsh=MWszeHEzbGllMm9kZw%3D%3D&utm_source=qr",
+        "instagram_link_color": "#000000",
+        "image_size": "large",
+        "background_color": "#ffffff",
+        "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -251,6 +346,7 @@
     "featured_collection",
     "image_banner_UtXy9X",
     "collection_list_kKTHUg",
-    "multicolumn_FXEgPM"
+    "multicolumn_FXEgPM",
+    "instagram_slider_dJGpN8"
   ]
 }
