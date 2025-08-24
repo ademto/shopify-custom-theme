@@ -384,5 +384,20 @@
     {%- if settings.cart_type == 'drawer' -%}
       <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
+
+            <script>
+          function toggleVerticalFilters() {
+            const facetsWrapper = document.querySelector('.facets-wrapper');
+            const toggleText = document.querySelector('.toggle-text');
+
+            if (facetsWrapper.classList.contains('collapsed')) {
+              facetsWrapper.classList.remove('collapsed');
+              toggleText.textContent = 'Hide Filters';
+            } else {
+              facetsWrapper.classList.add('collapsed');
+              toggleText.textContent = 'Show Filters';
+            }
+          }
+        </script>
   </body>
 </html>

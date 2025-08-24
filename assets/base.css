@@ -2672,7 +2672,7 @@ menu-drawer + .header__search {
 }
 
 .header-separator-section {
-  padding: 2rem 0;
+  padding: 1rem 0;
   background-color: #ffffff;
   border-top: 1px solid rgba(var(--color-foreground), 0.08);
   border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
@@ -3735,4 +3735,136 @@ details-disclosure > details {
   100% {
     transform: translateX(100%) scaleX(0);
   }
+}
+
+/* Breadcrumb Styles */
+.breadcrumb {
+  margin-top: 3rem;
+}
+
+.breadcrumb__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--echo-ember-gray-medium);
+}
+
+.breadcrumb__item {
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumb__item:not(:last-child)::after {
+  content: '/';
+  margin: 0 0.5rem;
+  color: var(--echo-ember-gray-medium);
+}
+
+.breadcrumb__link {
+  color: var(--echo-ember-gray-medium);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb__link:hover {
+  color: var(--echo-ember-black);
+}
+
+.breadcrumb__current {
+  color: var(--echo-ember-black);
+  font-weight: 500;
+}
+
+/* Full-width facets wrapper with borders */
+.facets-wrapper-full-width {
+  border-top: 1px solid #d8d8d8;
+  border-bottom: 1px solid #d8d8d8;
+  margin: 2rem 0;
+  padding: 1rem 0;
+}
+
+/* Horizontal facets header layout */
+.facets-header-horizontal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.facets-header-horizontal .product-count-vertical {
+  order: 1;
+}
+
+.sorting-and-toggle-wrapper {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Facets toggle button */
+.facets-toggle-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.facets-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* font-size: 0.875rem; */
+  color: rgba(var(--color-foreground), 0.75);
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+
+.facets-toggle-btn:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.facets-toggle-btn .svg-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.facets-toggle-btn .svg-wrapper svg {
+  width: 16px;
+  height: 16px;
+}
+
+.facets-toggle-btn .toggle-text {
+  transition: color 0.2s ease;
+}
+
+/* Collapsed filters state */
+.facets-wrapper.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.facets-wrapper {
+  transition: width 0.3s ease, min-width 0.3s ease, max-width 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.3s ease;
+}
+
+/* Product grid layout adjustments */
+.facets-vertical {
+  transition: all 0.3s ease;
+}
+
+/* Ensure the product grid has smooth transitions when filters are hidden/shown */
+.product-grid-container {
+  transition: all 0.3s ease;
+  width: 100%;
 }
