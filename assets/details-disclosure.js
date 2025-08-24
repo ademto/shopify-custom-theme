@@ -36,6 +36,37 @@ class HeaderMenu extends DetailsDisclosure {
   constructor() {
     super();
     this.header = document.querySelector('.header-wrapper');
+    this.setupHoverEvents();
+  }
+
+  setupHoverEvents() {
+    const summary = this.mainDetailsToggle.querySelector('summary');
+    const content = this.content;
+    
+    // Show menu on hover
+    summary.addEventListener('mouseenter', () => {
+      this.mainDetailsToggle.setAttribute('open', '');
+      summary.setAttribute('aria-expanded', 'true');
+      this.onToggle();
+    });
+
+    // Hide menu when mouse leaves the entire menu area
+    this.mainDetailsToggle.addEventListener('mouseleave', () => {
+      this.mainDetailsToggle.removeAttribute('open');
+      summary.setAttribute('aria-expanded', 'false');
+      this.onToggle();
+    });
+
+    // Keep menu open when hovering over content
+    content.addEventListener('mouseenter', () => {
+      this.mainDetailsToggle.setAttribute('open', '');
+      summary.setAttribute('aria-expanded', 'true');
+    });
+
+    content.addEventListener('mouseleave', () => {
+      this.mainDetailsToggle.removeAttribute('open');
+      summary.setAttribute('aria-expanded', 'false');
+    });
   }
 
   onToggle() {

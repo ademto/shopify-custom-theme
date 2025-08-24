@@ -67,17 +67,37 @@
         "menu_images_KURDT6": {
           "type": "menu_images",
           "settings": {
-            "menu_handle": "lips",
+            "menu_handle": "lip",
             "image_1": "shopify://shop_images/Echo_Ember_March_25_-607.png",
             "image_2": "shopify://shop_images/1H1A4789.jpg",
             "image_3": "shopify://shop_images/1H1A4164.jpg"
+          }
+        },
+        "menu_images_XTURpF": {
+          "type": "menu_images",
+          "settings": {
+            "menu_handle": "skincare",
+            "image_1": "shopify://shop_images/6_1.png",
+            "image_2": "shopify://shop_images/skin.png",
+            "image_3": "shopify://shop_images/1H1A3644.jpg"
+          }
+        },
+        "menu_images_jPmrdN": {
+          "type": "menu_images",
+          "settings": {
+            "menu_handle": "vegan",
+            "image_1": "shopify://shop_images/1H1A3995.jpg",
+            "image_2": "shopify://shop_images/Updated_instagram_posts_copy.png",
+            "image_3": "shopify://shop_images/Updated_instagram_posts.png"
           }
         }
       },
       "block_order": [
         "menu_images_dq9Ttx",
         "menu_images_3WjAEU",
-        "menu_images_KURDT6"
+        "menu_images_KURDT6",
+        "menu_images_XTURpF",
+        "menu_images_jPmrdN"
       ],
       "settings": {
         "logo_position": "top-center",
