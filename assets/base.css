@@ -2759,6 +2759,71 @@ menu-drawer + .header__search {
   font-weight: 500;
 }
 
+/* Font weight classes */
+.font-weight-normal {
+  font-weight: 400 !important;
+}
+
+.font-weight-medium {
+  font-weight: 500 !important;
+}
+
+.font-weight-semibold {
+  font-weight: 600 !important;
+}
+
+.font-weight-bold {
+  font-weight: 700 !important;
+}
+
+.font-weight-extrabold {
+  font-weight: 800 !important;
+}
+
+/* Custom button colors for image banner */
+.button--black {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #000000 !important;
+}
+
+.button--black:hover {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+}
+
+.button--white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+.button--white:hover {
+  background-color: #f5f5f5 !important;
+  border-color: #f5f5f5 !important;
+}
+
+.button--burgundy {
+  background-color: #800020 !important;
+  color: #ffffff !important;
+  border: 1px solid #800020 !important;
+}
+
+.button--burgundy:hover {
+  background-color: #600018 !important;
+  border-color: #600018 !important;
+}
+
+/* Ensure border radius is applied to all image banner buttons */
+.banner__buttons .button {
+  transition: all 0.3s ease !important;
+}
+
+/* Apply border radius to both button and its border */
+.banner__buttons .button:after {
+  border-radius: inherit !important;
+}
+
 
 
 
@@ -3782,7 +3847,7 @@ details-disclosure > details {
 .facets-wrapper-full-width {
   border-top: 1px solid #d8d8d8;
   border-bottom: 1px solid #d8d8d8;
-  margin: 2rem 0;
+  margin: 1rem 0;
   padding: 1rem 0;
 }
 

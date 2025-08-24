@@ -115,6 +115,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 100%; height: 100%;">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18" />
             </svg>
+            
           </span>
         </button>
         <button
@@ -202,7 +203,8 @@
           {%- endfor -%}
         {%- endif -%}
       </ul>
-      {%- if show_mobile_slider or show_desktop_slider -%}
+      <!-- Slider buttons and pagination counter hidden -->
+      <!-- {%- if show_mobile_slider or show_desktop_slider -%}
         <div class="slider-buttons">
           <button
             type="button"
@@ -233,7 +235,7 @@
             </span>
           </button>
         </div>
-      {%- endif -%}
+      {%- endif -%} -->
     </slider-component>
 
     {%- if section.settings.show_view_all and more_in_collection -%}

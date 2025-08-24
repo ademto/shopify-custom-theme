@@ -398,6 +398,17 @@
               toggleText.textContent = 'Show Filters';
             }
           }
+
+          // Initialize filters as hidden by default
+          document.addEventListener('DOMContentLoaded', function() {
+            const facetsWrapper = document.querySelector('.facets-wrapper');
+            const toggleText = document.querySelector('.toggle-text');
+            
+            if (facetsWrapper && toggleText) {
+              facetsWrapper.classList.add('collapsed');
+              toggleText.textContent = 'Show Filters';
+            }
+          });
         </script>
   </body>
 </html>
