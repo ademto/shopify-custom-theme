@@ -83,7 +83,7 @@
 
 .page-width {
   margin: 0 auto;
-  border: 1px solid red;
+  /* border: 1px solid red; */
 }
 
 /* Mobile first approach with pixel-based breakpoints */
