@@ -66,6 +66,111 @@
         "show_text_below": false
       }
     },
+    "newsletter_3D46rg": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_cW6BPh": {
+          "type": "heading",
+          "settings": {
+            "heading": "Subscribe to our emails",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph_kAFgm3": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
+          }
+        },
+        "email_form_MHbnwH": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_cW6BPh",
+        "paragraph_kAFgm3",
+        "email_form_MHbnwH"
+      ],
+      "name": "t:sections.newsletter.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "working_slideshow_LyrTQG": {
+      "type": "working-slideshow",
+      "blocks": {
+        "slide_pWVNmA": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/banner-2.jpg",
+            "heading": "Undetectable Coverage.Unstoppable Confidence.",
+            "heading_font": "cormorant-garamond",
+            "text": "Add your slide text here",
+            "text_font": "default",
+            "show_button_1": true,
+            "button_label_1": "Shop Now",
+            "button_link_1": "shopify://collections/concealers",
+            "show_button_2": false,
+            "button_label_2": "Learn More",
+            "button_link_2": ""
+          }
+        },
+        "slide_wV9tgf": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/banner-1.jpg",
+            "heading": "Flawless Skin. Real Confidence.",
+            "heading_font": "cormorant-garamond",
+            "text": "Weightless. Buildable. Made for your glow.",
+            "text_font": "default",
+            "show_button_1": true,
+            "button_label_1": "Shop Your Shade Now",
+            "button_link_1": "shopify://collections/foundation",
+            "show_button_2": false,
+            "button_label_2": "Learn More",
+            "button_link_2": ""
+          }
+        },
+        "slide_mQhW49": {
+          "type": "slide",
+          "settings": {
+            "heading": "Soft Glam. Bold Impact.",
+            "heading_font": "cormorant-garamond",
+            "text": "Add your slide text here",
+            "text_font": "default",
+            "show_button_1": true,
+            "button_label_1": "Explore Now",
+            "button_link_1": "shopify://collections/eye",
+            "show_button_2": false,
+            "button_label_2": "Learn More",
+            "button_link_2": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_pWVNmA",
+        "slide_wV9tgf",
+        "slide_mQhW49"
+      ],
+      "name": "Working Slideshow",
+      "settings": {
+        "auto_play": true,
+        "auto_play_speed": 5,
+        "show_arrows": false,
+        "show_dots": true,
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "color_scheme": "background-1",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
@@ -485,6 +590,8 @@
   },
   "order": [
     "image_banner",
+    "newsletter_3D46rg",
+    "working_slideshow_LyrTQG",
     "featured_collection",
     "image_banner_UtXy9X",
     "collection_list_kKTHUg",

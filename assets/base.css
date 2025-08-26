@@ -3189,7 +3189,7 @@ details[open]:hover > .header__menu-item {
 }
 
 details[open] > .header__menu-item .icon-caret {
-  transform: rotate(180deg);
+  display: none;
 }
 
 .header__active-menu-item {
