@@ -21,7 +21,12 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    {%- if section.settings.image_height == 'adapt' -%}
+      height: auto;
+      position: relative;
+    {%- else -%}
+      height: 100%;
+    {%- endif -%}
     opacity: 0;
     transition: opacity 0.5s ease-in-out;
     display: flex;
@@ -35,8 +40,13 @@
   
   .working-slideshow__image {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    {%- if section.settings.image_height == 'adapt' -%}
+      height: auto;
+      object-fit: contain;
+    {%- else -%}
+      height: 100%;
+      object-fit: cover;
+    {%- endif -%}
     {%- if section.settings.image_behavior == 'zoom-in' -%}
       transition: transform 0.3s ease-in-out;
     {%- endif -%}
@@ -212,7 +222,11 @@
   
   @media (max-width: 768px) {
     .working-slideshow {
-      height: 400px;
+      {%- if section.settings.image_height == 'adapt' -%}
+        height: auto;
+      {%- else -%}
+        height: 400px;
+      {%- endif -%}
     }
     
     .working-slideshow__heading {
