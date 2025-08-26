@@ -112,9 +112,24 @@
   }
   
   .working-slideshow__heading {
-    font-size: 3rem;
     margin-bottom: 1rem;
     font-weight: bold;
+  }
+  
+  .working-slideshow__heading.h0 {
+    font-size: 4rem;
+  }
+  
+  .working-slideshow__heading.h1 {
+    font-size: 3rem;
+  }
+  
+  .working-slideshow__heading.h2 {
+    font-size: 2.5rem;
+  }
+  
+  .working-slideshow__heading.h3 {
+    font-size: 2rem;
   }
   
   .working-slideshow__text {
@@ -217,8 +232,20 @@
       height: 400px;
     }
     
-    .working-slideshow__heading {
+    .working-slideshow__heading.h0 {
+      font-size: 2.5rem;
+    }
+    
+    .working-slideshow__heading.h1 {
       font-size: 2rem;
+    }
+    
+    .working-slideshow__heading.h2 {
+      font-size: 1.8rem;
+    }
+    
+    .working-slideshow__heading.h3 {
+      font-size: 1.5rem;
     }
     
     .working-slideshow__text {
@@ -254,7 +281,7 @@
       
       <div class="working-slideshow__content">
         {%- if block.settings.heading != blank -%}
-          <h2 class="working-slideshow__heading{% if block.settings.heading_font != 'default' %} font-{{ block.settings.heading_font }}{% endif %}">{{ block.settings.heading }}</h2>
+          <h2 class="working-slideshow__heading {{ block.settings.heading_size }}{% if block.settings.heading_font != 'default' %} font-{{ block.settings.heading_font }}{% endif %}">{{ block.settings.heading }}</h2>
         {%- endif -%}
         
         {%- if block.settings.text != blank -%}
@@ -623,6 +650,30 @@
           ],
           "default": "default",
           "label": "Heading font"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "options": [
+            {
+              "value": "h0",
+              "label": "Extra Large"
+            },
+            {
+              "value": "h1",
+              "label": "Large"
+            },
+            {
+              "value": "h2",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Small"
+            }
+          ],
+          "default": "h1",
+          "label": "Heading size"
         },
         {
           "type": "textarea",
