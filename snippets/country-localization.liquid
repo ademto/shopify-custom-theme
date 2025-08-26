@@ -23,6 +23,21 @@
   if currencies.size > 1
     assign show_currencies = true
   endif
+
+  comment
+    Map country codes to flag images
+  endcomment
+  assign flag_map = 'US:us.svg,CA:ca.svg,GB:gb.svg,FR:fr.svg'
+  assign flag_map_array = flag_map | split: ','
+  assign current_flag = 'us.svg'
+  
+  for flag_item in flag_map_array
+    assign flag_parts = flag_item | split: ':'
+    if flag_parts[0] == localization.country.iso_code
+      assign current_flag = flag_parts[1]
+      break
+    endif
+  endfor
 %}
 
 <div class="disclosure">
@@ -34,9 +49,8 @@
     aria-describedby="{{ localPosition }}Label"
   >
     <span>
-      {{- localization.country.name }} |
+      <img src="{{ current_flag | asset_url }}" alt="{{ localization.country.name }}" class="country-flag" style="width: 20px; height: 15px; margin-right: 8px; vertical-align: middle;">
       {{ localization.country.currency.iso_code }}
-      {{ localization.country.currency.symbol -}}
     </span>
     {{ 'icon-caret.svg' | inline_asset_content }}
   </button>
@@ -111,10 +125,19 @@
                 >
                   {{- 'icon-checkmark.svg' | inline_asset_content -}}
                 </span>
-                <span class="country">{{- country.name }}</span>
+                <span class="country">
+                  {%- assign country_flag = 'us.svg' -%}
+                  {%- for flag_item in flag_map_array -%}
+                    {%- assign flag_parts = flag_item | split: ':' -%}
+                    {%- if flag_parts[0] == country.iso_code -%}
+                      {%- assign country_flag = flag_parts[1] -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <img src="{{ country_flag | asset_url }}" alt="{{ country.name }}" class="country-flag" style="width: 16px; height: 12px; margin-right: 8px; vertical-align: middle;">
+                </span>
                 <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
                   {{ country.currency.iso_code }}
-                  {{ country.currency.symbol -}}
                 </span>
               </a>
             </li>
@@ -140,10 +163,19 @@
               >
                 {{- 'icon-checkmark.svg' | inline_asset_content -}}
               </span>
-              <span class="country">{{- country.name }}</span>
+              <span class="country">
+                {%- assign country_flag = 'us.svg' -%}
+                {%- for flag_item in flag_map_array -%}
+                  {%- assign flag_parts = flag_item | split: ':' -%}
+                  {%- if flag_parts[0] == country.iso_code -%}
+                    {%- assign country_flag = flag_parts[1] -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                <img src="{{ country_flag | asset_url }}" alt="{{ country.name }}" class="country-flag" style="width: 16px; height: 12px; margin-right: 8px; vertical-align: middle;">
+              </span>
               <span class="localization-form__currency motion-reduce{% unless show_currencies %} hidden{% endunless %}">
                 {{ country.currency.iso_code }}
-                {{ country.currency.symbol -}}
               </span>
             </a>
           </li>

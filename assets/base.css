@@ -76,10 +76,95 @@
 
 /* base */
 
+/* header.page-width {
+  padding: 0 !important;
+  border: 1px solid red;
+} */
+
 .page-width {
-  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  border: 1px solid red;
+}
+
+/* Mobile first approach with pixel-based breakpoints */
+@media (min-width: 640px) {
+  .page-width {
+    max-width: 640px;
+  }
+
+  .page-width--narrow {
+    max-width: 72.6rem;
+  }
+
+  .page-width-desktop {
+    max-width: 640px;
+  }
+
+  .page-width-tablet {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) { /* Tablet */
+  .page-width {
+    max-width: 768px;
+  }
+
+  .page-width--narrow {
+    max-width: 72.6rem;
+  }
+
+  .page-width-desktop {
+    max-width: 768px;
+  }
+
+  .page-width-tablet {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) { /* Small Laptop */
+  .page-width {
+    max-width: 1024px;
+  }
+
+  .page-width--narrow {
+    max-width: 72.6rem;
+  }
+
+  .page-width-desktop {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) { /* Desktop */
+  .page-width {
+    max-width: 1280px;
+  }
+  
+  .page-width-desktop {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) { /* Large Desktop */
+  .page-width {
+    max-width: 1536px;
+  }
+  
+  .page-width-desktop {
+    max-width: 1536px;
+  }
+}
+
+@media (min-width: 1600px) { /* Extra Large Desktop */
+  .page-width {
+    max-width: 1600px;
+  }
+  
+  .page-width-desktop {
+    max-width: 1600px;
+  }
 }
 
 body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
@@ -100,46 +185,7 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
   padding-right: 3rem;
 }
 
-@media screen and (min-width: 750px) {
-  .page-width {
-    padding: 0 5rem;
-  }
 
-  .header.page-width,
-  .utility-bar__grid.page-width {
-    padding-left: 3.2rem;
-    padding-right: 3.2rem;
-  }
-
-  .page-width--narrow {
-    padding: 0 9rem;
-  }
-
-  .page-width-desktop {
-    padding: 0;
-  }
-
-  .page-width-tablet {
-    padding: 0 5rem;
-  }
-}
-
-@media screen and (min-width: 990px) {
-  .header:not(.drawer-menu).page-width {
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
-  .page-width--narrow {
-    max-width: 72.6rem;
-    padding: 0;
-  }
-
-  .page-width-desktop {
-    max-width: var(--page-width);
-    padding: 0 5rem;
-  }
-}
 
 .isolate {
   position: relative;
@@ -1668,6 +1714,80 @@ details[open] > .share-button__fallback {
   box-shadow: none;
 }
 
+/* Remove border from header currency selector */
+.header-localization .localization-form__select:after,
+.header-localization .localization-form__select:before,
+.header-localization .disclosure .localization-form__select:after,
+.header-localization .disclosure .localization-form__select:before,
+.header-localization .localization-form__select.link:after,
+.header-localization .localization-form__select.link:before,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:after,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.header-localization .localization-form__select:hover:after,
+.header-localization .localization-form__select:hover:before,
+.header-localization .disclosure .localization-form__select:hover:after,
+.header-localization .disclosure .localization-form__select:hover:before,
+.header-localization .localization-form__select.link:hover:after,
+.header-localization .localization-form__select.link:hover:before,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:hover:after,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:hover:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.header-localization .localization-form__select:focus:after,
+.header-localization .localization-form__select:focus:before,
+.header-localization .disclosure .localization-form__select:focus:after,
+.header-localization .disclosure .localization-form__select:focus:before,
+.header-localization .localization-form__select.link:focus:after,
+.header-localization .localization-form__select.link:focus:before,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:focus:after,
+.header-localization:not(.menu-drawer__localization) .localization-form__select:focus:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Remove border from LEFT SIDE header currency selector */
+.header__left-localization .localization-form__select:after,
+.header__left-localization .localization-form__select:before,
+.header__left-localization .disclosure .localization-form__select:after,
+.header__left-localization .disclosure .localization-form__select:before,
+.header__left-localization .localization-form__select.link:after,
+.header__left-localization .localization-form__select.link:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.header__left-localization .localization-form__select:hover:after,
+.header__left-localization .localization-form__select:hover:before,
+.header__left-localization .disclosure .localization-form__select:hover:after,
+.header__left-localization .disclosure .localization-form__select:hover:before,
+.header__left-localization .localization-form__select.link:hover:after,
+.header__left-localization .localization-form__select.link:hover:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.header__left-localization .localization-form__select:focus:after,
+.header__left-localization .localization-form__select:focus:before,
+.header__left-localization .disclosure .localization-form__select:focus:after,
+.header__left-localization .disclosure .localization-form__select:focus:before,
+.header__left-localization .localization-form__select.link:focus:after,
+.header__left-localization .localization-form__select.link:focus:before {
+  display: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
 .text-area,
 .select {
   display: flex;
@@ -2209,11 +2329,6 @@ input[type='checkbox'] {
 }
 
 @media screen and (min-width: 990px) {
-  body:has(.section-header .header:not(.drawer-menu)) .utility-bar .page-width {
-    padding-left: 5rem;
-    padding-right: 5rem;
-  }
-
   .announcement-bar-slider {
     width: 60%;
   }
@@ -2639,7 +2754,7 @@ menu-drawer + .header__search {
 
 .mega-menu__left-column {
   flex: 1;
-  max-width: 300px;
+  max-width: 250px;
 }
 
 .mega-menu__right-column {
@@ -2682,6 +2797,18 @@ menu-drawer + .header__search {
 /* Left-align dropdown menu items */
 .mega-menu__link {
   text-align: left;
+}
+
+.mega-menu__title {
+  font-size: 18px;
+  font-weight: 600; 
+  color: #8B2635;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.mega-menu__list {
+  padding-left: 0;
 }
 
 /* Montserrat Font */
@@ -2765,6 +2892,43 @@ menu-drawer + .header__search {
 }
 
 .font-weight-medium {
+
+/* Custom Container */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (width >= 40rem) { 
+  .container { 
+    max-width: 40rem; 
+  } 
+}
+
+@media (width >= 48rem) { 
+  .container { 
+    max-width: 48rem; 
+  } 
+}
+
+@media (width >= 64rem) { 
+  .container { 
+    max-width: 64rem; 
+  } 
+}
+
+@media (width >= 80rem) { 
+  .container { 
+    max-width: 80rem; 
+  } 
+}
+
+@media (width >= 96rem) { 
+  .container { 
+    max-width: 96rem; 
+  } 
+}
   font-weight: 500 !important;
 }
 
@@ -3079,12 +3243,14 @@ details[open] > .header__menu-item .icon-caret {
 
 .header__menu-item .icon-caret {
   right: 0.8rem;
+  display: none;
 }
 
 .header__submenu .icon-caret {
   flex-shrink: 0;
   margin-left: 1rem;
   position: static;
+  display: none;
 }
 
 header-menu > details,
@@ -3933,3 +4099,4 @@ details-disclosure > details {
   transition: all 0.3s ease;
   width: 100%;
 }
+

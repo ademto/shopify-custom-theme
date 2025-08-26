@@ -45,10 +45,11 @@
 }
 
 .localization-form__currency {
-  opacity: 0;
+  opacity: 1;
   transition: opacity 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   white-space: nowrap;
   padding-right: 1.7rem;
+  font-weight: bold;
 }
 
 @media screen and (max-width: 749px) {
@@ -82,6 +83,7 @@
   height: 0.6rem;
   right: calc(var(--inputs-border-width) + 1.5rem);
   top: calc(50% - 0.2rem);
+  display: none;
 }
 
 .localization-selector.link {
@@ -307,8 +309,8 @@
 }
 
 .disclosure__link {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
   padding: 0.9rem 1.5rem;
   text-decoration: none;

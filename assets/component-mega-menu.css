@@ -85,3 +85,21 @@
 .mega-menu__list--condensed .mega-menu__link {
   font-weight: normal;
 }
+
+
+
+
+
+
+
+/* Responsive adjustments */
+@media screen and (max-width: 990px) {
+  .mega-menu__five-column {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .mega-menu__promo-images {
+    grid-template-columns: 1fr;
+  }
+}

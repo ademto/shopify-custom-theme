@@ -1492,3 +1492,115 @@ a.product__text {
     border: none;
   }
 }
+
+/* Vertical Gallery Layout - Like Fenty Beauty */
+.product--vertical-gallery {
+  display: flex;
+  gap: 2rem;
+}
+
+.product--vertical-gallery .product__media-wrapper {
+  flex: 0 0 60%;
+  max-width: 60%;
+}
+
+.product--vertical-gallery .product__info-wrapper {
+  flex: 0 0 40%;
+  max-width: 40%;
+  padding: 0 0 0 2rem;
+}
+
+/* Vertical Gallery Container */
+.vertical-gallery-container {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.vertical-gallery-thumbnails {
+  flex: 0 0 80px;
+  max-width: 80px;
+}
+
+.vertical-gallery-main {
+  flex: 1;
+}
+
+/* Thumbnails on the left */
+.vertical-gallery-thumbnails .thumbnail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vertical-gallery-thumbnails .thumbnail-list__item {
+  width: 80px !important;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.vertical-gallery-thumbnails .thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--media-radius);
+  border: var(--media-border-width) solid rgba(var(--color-foreground), var(--media-border-opacity));
+  transition: border-color 0.3s ease;
+}
+
+.vertical-gallery-thumbnails .thumbnail:hover,
+.vertical-gallery-thumbnails .thumbnail[aria-current="true"] {
+  border-color: #000;
+}
+
+/* Main image on the right */
+.vertical-gallery-main .product__media-list {
+  width: 100%;
+}
+
+.vertical-gallery-main .product__media-item {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Hide non-active images in vertical gallery */
+.vertical-gallery-main .product__media-item:not(.is-active) {
+  display: none !important;
+}
+
+.vertical-gallery-main .product__media-item.is-active {
+  display: block !important;
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 749px) {
+  .product--vertical-gallery {
+    flex-direction: column;
+  }
+  
+  .product--vertical-gallery .product__media-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .product--vertical-gallery .product__info-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 2rem 0 0 0;
+  }
+  
+  .vertical-gallery-container {
+    flex-direction: column;
+  }
+  
+  .vertical-gallery-thumbnails {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  
+  .vertical-gallery-thumbnails .thumbnail-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+  }
+}

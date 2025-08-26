@@ -42,30 +42,37 @@ class HeaderMenu extends DetailsDisclosure {
   setupHoverEvents() {
     const summary = this.mainDetailsToggle.querySelector('summary');
     const content = this.content;
+    let timeout;
     
     // Show menu on hover
     summary.addEventListener('mouseenter', () => {
+      clearTimeout(timeout);
       this.mainDetailsToggle.setAttribute('open', '');
       summary.setAttribute('aria-expanded', 'true');
       this.onToggle();
     });
 
-    // Hide menu when mouse leaves the entire menu area
+    // Hide menu when mouse leaves the entire menu area with delay
     this.mainDetailsToggle.addEventListener('mouseleave', () => {
-      this.mainDetailsToggle.removeAttribute('open');
-      summary.setAttribute('aria-expanded', 'false');
-      this.onToggle();
+      timeout = setTimeout(() => {
+        this.mainDetailsToggle.removeAttribute('open');
+        summary.setAttribute('aria-expanded', 'false');
+        this.onToggle();
+      }, 150); // 150ms delay to prevent immediate closing
     });
 
     // Keep menu open when hovering over content
     content.addEventListener('mouseenter', () => {
+      clearTimeout(timeout);
       this.mainDetailsToggle.setAttribute('open', '');
       summary.setAttribute('aria-expanded', 'true');
     });
 
     content.addEventListener('mouseleave', () => {
-      this.mainDetailsToggle.removeAttribute('open');
-      summary.setAttribute('aria-expanded', 'false');
+      timeout = setTimeout(() => {
+        this.mainDetailsToggle.removeAttribute('open');
+        summary.setAttribute('aria-expanded', 'false');
+      }, 150); // 150ms delay
     });
   }
 
