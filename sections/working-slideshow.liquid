@@ -259,13 +259,13 @@
         {%- endif -%}
         
         {%- if block.settings.show_button_1 and block.settings.button_label_1 != blank and block.settings.button_link_1 != blank -%}
-          <a href="{{ block.settings.button_link_1 }}" class="working-slideshow__button">
+          <a href="{{ block.settings.button_link_1 }}" class="working-slideshow__button" style="border-radius: {{ block.settings.button_border_radius | default: 8 }}px;">
             {{ block.settings.button_label_1 }}
           </a>
         {%- endif -%}
         
         {%- if block.settings.show_button_2 and block.settings.button_label_2 != blank and block.settings.button_link_2 != blank -%}
-          <a href="{{ block.settings.button_link_2 }}" class="working-slideshow__button">
+          <a href="{{ block.settings.button_link_2 }}" class="working-slideshow__button" style="border-radius: {{ block.settings.button_border_radius | default: 8 }}px;">
             {{ block.settings.button_label_2 }}
           </a>
         {%- endif -%}
@@ -732,6 +732,16 @@
         {
           "type": "header",
           "content": "Button 1 Settings"
+        },
+        {
+          "type": "range",
+          "id": "button_border_radius",
+          "min": 0,
+          "max": 50,
+          "step": 2,
+          "unit": "px",
+          "label": "Button border radius",
+          "default": 24
         },
         {
           "type": "checkbox",

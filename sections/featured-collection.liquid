@@ -76,7 +76,8 @@
       <!-- Left side: Title and Description -->
       <div style="flex: 1;">
         {%- if section.settings.title != blank -%}
-                      <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                      <h2 class="title inline-richtext{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              style="font-size: {{ section.settings.heading_size_value | default: 2.5 }}rem;">
               {{ section.settings.title }}
             </h2>
         {%- endif -%}
@@ -289,32 +290,14 @@
       "label": "t:sections.featured-collection.settings.title.label"
     },
     {
-      "type": "select",
-      "id": "heading_size",
-      "options": [
-        {
-          "value": "h2",
-          "label": "t:sections.all.heading_size.options__1.label"
-        },
-        {
-          "value": "h1",
-          "label": "t:sections.all.heading_size.options__2.label"
-        },
-        {
-          "value": "h0",
-          "label": "t:sections.all.heading_size.options__3.label"
-        },
-        {
-          "value": "hxl",
-          "label": "t:sections.all.heading_size.options__4.label"
-        },
-        {
-          "value": "hxxl",
-          "label": "t:sections.all.heading_size.options__5.label"
-        }
-      ],
-      "default": "h1",
-      "label": "t:sections.all.heading_size.label"
+      "type": "range",
+      "id": "heading_size_value",
+      "min": 1.6,
+      "max": 4.8,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Heading size",
+      "default": 2.5
     },
     {
       "type": "select",
