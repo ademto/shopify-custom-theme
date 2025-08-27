@@ -21,12 +21,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    {%- if section.settings.image_height == 'adapt' -%}
-      height: auto;
-      position: relative;
-    {%- else -%}
-      height: 100%;
-    {%- endif -%}
+    height: 100%;
     opacity: 0;
     transition: opacity 0.5s ease-in-out;
     display: flex;
@@ -40,13 +35,8 @@
   
   .working-slideshow__image {
     width: 100%;
-    {%- if section.settings.image_height == 'adapt' -%}
-      height: auto;
-      object-fit: contain;
-    {%- else -%}
-      height: 100%;
-      object-fit: cover;
-    {%- endif -%}
+    height: 100%;
+    object-fit: cover;
     {%- if section.settings.image_behavior == 'zoom-in' -%}
       transition: transform 0.3s ease-in-out;
     {%- endif -%}
@@ -126,7 +116,6 @@
   }
   
   .working-slideshow__text {
-    font-size: 1.2rem;
     margin-bottom: 2rem;
   }
   
@@ -222,11 +211,7 @@
   
   @media (max-width: 768px) {
     .working-slideshow {
-      {%- if section.settings.image_height == 'adapt' -%}
-        height: auto;
-      {%- else -%}
-        height: 400px;
-      {%- endif -%}
+      height: 400px;
     }
     
     .working-slideshow__heading {
@@ -234,7 +219,7 @@
     }
     
     .working-slideshow__text {
-      font-size: 1rem;
+      font-size: var(--mobile-text-size, 1rem) !important;
     }
     
     .working-slideshow__prev,
@@ -270,7 +255,7 @@
         {%- endif -%}
         
         {%- if block.settings.text != blank -%}
-          <p class="working-slideshow__text{% if block.settings.text_font != 'default' %} font-{{ block.settings.text_font }}{% endif %}" style="color: {{ block.settings.text_color }};">{{ block.settings.text }}</p>
+          <p class="working-slideshow__text{% if block.settings.text_font != 'default' %} font-{{ block.settings.text_font }}{% endif %}" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.text_size }}rem;" data-mobile-text-size="{{ block.settings.text_size_mobile }}">{{ block.settings.text }}</p>
         {%- endif -%}
         
         {%- if block.settings.show_button_1 and block.settings.button_label_1 != blank and block.settings.button_link_1 != blank -%}
@@ -322,6 +307,15 @@
         const mobileSize = heading.getAttribute('data-mobile-size');
         if (mobileSize) {
           heading.style.setProperty('--mobile-heading-size', mobileSize + 'rem');
+        }
+      });
+      
+      // Set mobile text sizes
+      const texts = slideshow.querySelectorAll('.working-slideshow__text');
+      texts.forEach(text => {
+        const mobileSize = text.getAttribute('data-mobile-text-size');
+        if (mobileSize) {
+          text.style.setProperty('--mobile-text-size', mobileSize + 'rem');
         }
       });
       
@@ -714,6 +708,26 @@
           ],
           "default": "default",
           "label": "Text font"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "min": 0.8,
+          "max": 2.5,
+          "step": 0.1,
+          "unit": "rem",
+          "label": "Text size (Desktop)",
+          "default": 1.2
+        },
+        {
+          "type": "range",
+          "id": "text_size_mobile",
+          "min": 0.7,
+          "max": 2,
+          "step": 0.1,
+          "unit": "rem",
+          "label": "Text size (Mobile)",
+          "default": 1
         },
         {
           "type": "header",
