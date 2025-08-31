@@ -16,7 +16,8 @@
           "type": "heading",
           "settings": {
             "heading": "Undetectable Coverage.</br> Unstoppable Confidence.",
-            "heading_size": "h0"
+            "heading_size": "h0",
+            "heading_size_value": 2.5
           }
         },
         "text_jm8B8B": {
@@ -84,6 +85,7 @@
             "text_font": "default",
             "text_size": 1.7,
             "text_size_mobile": 1,
+            "button_border_radius": 24,
             "show_button_1": true,
             "button_label_1": "Shop Now",
             "button_link_1": "shopify://collections/concealers",
@@ -106,6 +108,7 @@
             "text_font": "default",
             "text_size": 1.7,
             "text_size_mobile": 1,
+            "button_border_radius": 24,
             "show_button_1": true,
             "button_label_1": "Shop Your Shade Now",
             "button_link_1": "shopify://collections/foundation",
@@ -128,6 +131,7 @@
             "text_font": "default",
             "text_size": 1.7,
             "text_size_mobile": 1,
+            "button_border_radius": 24,
             "show_button_1": true,
             "button_label_1": "Explore Now",
             "button_link_1": "shopify://collections/eye",
@@ -163,7 +167,7 @@
         "collection": "best-seller",
         "products_to_show": 8,
         "title": "BEST SELLERS",
-        "heading_size": "h1",
+        "heading_size_value": 3,
         "heading_font": "cormorant-garamond",
         "description": "<p>Swipe through our best sellers!</p>",
         "show_description": false,
@@ -180,6 +184,8 @@
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "standard",
+        "quick_add_hover_color": "#800020",
+        "quick_add_hover_text_color": "#ffffff",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 44,
@@ -273,9 +279,11 @@
       "settings": {
         "title": "SHOP BY CATEGORY",
         "heading_size": "h2",
+        "heading_size_value": 3,
         "heading_font": "cormorant-garamond",
-        "image_ratio": "square",
+        "image_ratio": "portrait",
         "object_fit": "cover",
+        "image_max_width": 1000,
         "columns_desktop": 3,
         "color_scheme": "",
         "show_view_all": false,
@@ -364,7 +372,8 @@
           "type": "heading",
           "settings": {
             "heading": "Hydration That Works as Hard as You Do.",
-            "heading_size": "h0"
+            "heading_size": "h0",
+            "heading_size_value": 4.8
           }
         },
         "text_eTgrGM": {

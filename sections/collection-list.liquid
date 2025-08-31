@@ -12,6 +12,14 @@
     object-fit: {{ section.settings.object_fit }};
   }
 
+  {%- if section.settings.image_max_width != blank -%}
+  #Slider-{{ section.id }} {
+    max-width: {{ section.settings.image_max_width }}px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  {%- endif -%}
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -35,6 +43,7 @@
         <h2
           id="SectionHeading-{{ section.id }}"
           class="collection-list-title inline-richtext {{ section.settings.heading_size }}{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          style="font-size: {{ section.settings.heading_size_value | default: 2.5 }}rem;"
         >
           {{ section.settings.title }}
         </h2>
@@ -182,6 +191,16 @@
       "label": "t:sections.all.heading_size.label"
     },
     {
+      "type": "range",
+      "id": "heading_size_value",
+      "min": 1.6,
+      "max": 4.8,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Heading size",
+      "default": 2.5
+    },
+    {
       "type": "select",
       "id": "heading_font",
       "options": [
@@ -260,6 +279,16 @@
       ],
       "default": "cover",
       "label": "Image Object Fit"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "min": 120,
+      "max": 1200,
+      "step": 20,
+      "unit": "px",
+      "label": "Image container max-width",
+      "default": 600
     },
     {
       "type": "range",

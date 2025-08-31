@@ -122,6 +122,7 @@
           {%- when 'heading' -%}
             <h2
               class="banner__heading inline-richtext {{ block.settings.heading_size }}{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}"
+              style="font-size: {{ block.settings.heading_size_value | default: 2.5 }}rem;"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.heading }}
@@ -441,6 +442,16 @@
           ],
           "default": "h1",
           "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "range",
+          "id": "heading_size_value",
+          "min": 1.6,
+          "max": 4.8,
+          "step": 0.1,
+          "unit": "rem",
+          "label": "Heading size",
+          "default": 2.5
         }
       ]
     },
