@@ -2111,6 +2111,7 @@ input[type='checkbox'] {
 
 .quantity__input[type='number'] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .quantity__rules {
@@ -2884,6 +2885,12 @@ menu-drawer + .header__search {
 .font-poppins {
   font-family: 'Poppins', sans-serif !important;
   font-weight: 500;
+}
+
+/* Lato Font Class */
+.font-lato {
+  font-family: 'Lato', Arial, Helvetica, sans-serif !important;
+  font-weight: 400;
 }
 
 /* Font weight classes */

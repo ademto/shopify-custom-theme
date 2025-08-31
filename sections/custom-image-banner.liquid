@@ -230,7 +230,7 @@
       {%- if section.settings.heading != blank or section.settings.text != blank or section.settings.button_label != blank -%}
         <div class="custom-image-banner__content custom-image-banner__content--left">
           {%- if section.settings.heading != blank -%}
-            <h2 class="custom-image-banner__heading" style="color: {{ section.settings.heading_color }};">{{ section.settings.heading }}</h2>
+            <h2 class="custom-image-banner__heading{% if section.settings.heading_font != 'default' %} font-{{ section.settings.heading_font }}{% endif %}" style="color: {{ section.settings.heading_color }};">{{ section.settings.heading }}</h2>
           {%- endif -%}
           
           {%- if section.settings.text != blank -%}
@@ -264,7 +264,7 @@
       {%- if section.settings.heading_2 != blank or section.settings.text_2 != blank or section.settings.button_label_2 != blank -%}
         <div class="custom-image-banner__content custom-image-banner__content--right">
           {%- if section.settings.heading_2 != blank -%}
-            <h2 class="custom-image-banner__heading" style="color: {{ section.settings.heading_color_2 }};">{{ section.settings.heading_2 }}</h2>
+            <h2 class="custom-image-banner__heading{% if section.settings.heading_font_2 != 'default' %} font-{{ section.settings.heading_font_2 }}{% endif %}" style="color: {{ section.settings.heading_color_2 }};">{{ section.settings.heading_2 }}</h2>
           {%- endif -%}
           
           {%- if section.settings.text_2 != blank -%}
@@ -397,6 +397,42 @@
       "default": "#ffffff"
     },
     {
+      "type": "select",
+      "id": "heading_font",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "cormorant-garamond",
+          "label": "Cormorant Garamond"
+        },
+        {
+          "value": "montserrat",
+          "label": "Montserrat"
+        },
+        {
+          "value": "playfair-display",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "lato",
+          "label": "Lato"
+        }
+      ],
+      "default": "default",
+      "label": "First Image Heading Font"
+    },
+    {
       "type": "textarea",
       "id": "text",
       "label": "First Image Text",
@@ -454,6 +490,42 @@
       "id": "heading_color_2",
       "label": "Second Image Heading Color",
       "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "heading_font_2",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "cormorant-garamond",
+          "label": "Cormorant Garamond"
+        },
+        {
+          "value": "montserrat",
+          "label": "Montserrat"
+        },
+        {
+          "value": "playfair-display",
+          "label": "Playfair Display"
+        },
+        {
+          "value": "inter",
+          "label": "Inter"
+        },
+        {
+          "value": "poppins",
+          "label": "Poppins"
+        },
+        {
+          "value": "lato",
+          "label": "Lato"
+        }
+      ],
+      "default": "default",
+      "label": "Second Image Heading Font"
     },
     {
       "type": "textarea",
