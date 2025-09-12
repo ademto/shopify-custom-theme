@@ -234,7 +234,7 @@
           {%- endif -%}
           
           {%- if section.settings.text != blank -%}
-            <p class="custom-image-banner__text" style="color: {{ section.settings.text_color }};">{{ section.settings.text }}</p>
+            <p class="custom-image-banner__text" style="color: {{ section.settings.text_color }}; font-size: {{ section.settings.text_size_value | default: 1.5 }}rem;">{{ section.settings.text }}</p>
           {%- endif -%}
           
           {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
@@ -265,38 +265,11 @@
         <div class="custom-image-banner__content custom-image-banner__content--right">
           {%- if section.settings.heading_2 != blank -%}
             <h2 class="custom-image-banner__heading{% if section.settings.heading_font_2 != 'default' %} font-{{ section.settings.heading_font_2 }}{% endif %}" style="color: {{ section.settings.heading_color_2 }}; font-size: {{ section.settings.heading_size_value_2 | default: 2.5 }}rem; font-weight: {{ section.settings.heading_weight_2 | default: 700 }};">{{ section.settings.heading_2 }}</h2>
-    {
-      "type": "select",
-      "id": "heading_weight",
-      "label": "First Image Heading Weight",
-      "options": [
-        { "value": "300", "label": "Light (300)" },
-        { "value": "400", "label": "Normal (400)" },
-        { "value": "500", "label": "Medium (500)" },
-        { "value": "600", "label": "Semi Bold (600)" },
-        { "value": "700", "label": "Bold (700)" },
-        { "value": "900", "label": "Black (900)" }
-      ],
-      "default": "700"
-    },
-    {
-      "type": "select",
-      "id": "heading_weight_2",
-      "label": "Second Image Heading Weight",
-      "options": [
-        { "value": "300", "label": "Light (300)" },
-        { "value": "400", "label": "Normal (400)" },
-        { "value": "500", "label": "Medium (500)" },
-        { "value": "600", "label": "Semi Bold (600)" },
-        { "value": "700", "label": "Bold (700)" },
-        { "value": "900", "label": "Black (900)" }
-      ],
-      "default": "700"
-    },
+          
           {%- endif -%}
           
           {%- if section.settings.text_2 != blank -%}
-            <p class="custom-image-banner__text" style="color: {{ section.settings.text_color_2 }};">{{ section.settings.text_2 }}</p>
+            <p class="custom-image-banner__text" style="color: {{ section.settings.text_color_2 }}; font-size: {{ section.settings.text_size_value_2 | default: 1.5 }}rem;">{{ section.settings.text_2 }}</p>
           {%- endif -%}
           
           {%- if section.settings.button_label_2 != blank and section.settings.button_link_2 != blank -%}
@@ -436,6 +409,20 @@
     },
     {
       "type": "select",
+      "id": "heading_weight",
+      "label": "First Image Heading Weight",
+      "options": [
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Normal (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" },
+        { "value": "900", "label": "Black (900)" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
       "id": "heading_font",
       "options": [
         {
@@ -475,6 +462,16 @@
       "id": "text",
       "label": "First Image Text",
       "default": "Use this section to showcase a collection, blog post, or promotion."
+    },
+    {
+      "type": "range",
+      "id": "text_size_value",
+      "min": 1.0,
+      "max": 3.0,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "First Image Description Size",
+      "default": 1.5
     },
     {
       "type": "color",
@@ -541,6 +538,20 @@
     },
     {
       "type": "select",
+      "id": "heading_weight_2",
+      "label": "Second Image Heading Weight",
+      "options": [
+        { "value": "300", "label": "Light (300)" },
+        { "value": "400", "label": "Normal (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi Bold (600)" },
+        { "value": "700", "label": "Bold (700)" },
+        { "value": "900", "label": "Black (900)" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "select",
       "id": "heading_font_2",
       "options": [
         {
@@ -579,6 +590,16 @@
       "type": "textarea",
       "id": "text_2",
       "label": "Second Image Text"
+    },
+    {
+      "type": "range",
+      "id": "text_size_value_2",
+      "min": 1.0,
+      "max": 3.0,
+      "step": 0.1,
+      "unit": "rem",
+      "label": "Second Image Description Size",
+      "default": 1.5
     },
     {
       "type": "color",

@@ -194,6 +194,9 @@
     },
     "custom_image_banner_pVtLgE": {
       "type": "custom-image-banner",
+      "custom_css": [
+        ".custom-image-banner__content {width: 100%;}"
+      ],
       "name": "Custom Image Banner",
       "settings": {
         "image": "shopify://shop_images/suzanna.jpg",
@@ -205,6 +208,9 @@
         "image_behavior": "none",
         "heading": "Echo. Ember. Eye.",
         "heading_color": "#ffffff",
+        "heading_size_value": 4.8,
+        "heading_weight": "400",
+        "heading_font": "lato",
         "text": "Three words. Endless looks.",
         "text_color": "#ffffff",
         "button_label": "Shop Now",
@@ -214,6 +220,9 @@
         "button_border_radius": 24,
         "heading_2": "Kiss the Light.",
         "heading_color_2": "#ffffff",
+        "heading_size_value_2": 4.8,
+        "heading_weight_2": "400",
+        "heading_font_2": "lato",
         "text_2": "High-shine lips with a story to tell.",
         "text_color_2": "#ffffff",
         "button_label_2": "Shop Now",
